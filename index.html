@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valery Khasiala Mayoyo — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#06100a;--surface:#0d1a11;--surface2:#132018;--border:#1e3328;
+    --text:#e8f5ec;--muted:#6b9e7a;--accent:#2ecc71;--accent2:#00b4d8;--accent3:#f4a261;--accent4:#a78bfa;
+    --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;--font-mono:'DM Mono',monospace;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+  nav{position:sticky;top:0;z-index:100;background:rgba(6,16,10,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+  .nav-logo{font-family:var(--font-head);font-weight:800;font-size:1.05rem;letter-spacing:-0.02em}
+  .nav-logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;cursor:pointer}
+  .nav-links a:hover{color:var(--text)}
+  section{padding:5rem 2rem;max-width:1020px;margin:0 auto}
+  .hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding-top:2rem}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.3);border-radius:100px;padding:6px 18px;font-size:0.78rem;color:var(--accent);font-family:var(--font-mono);margin-bottom:2rem;letter-spacing:0.05em}
+  .hero-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.5)}}
+  h1{font-family:var(--font-head);font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;line-height:1.04;letter-spacing:-0.03em;margin-bottom:1.5rem}
+  h1 .accent{color:var(--accent)}
+  h1 .sub{color:var(--muted);font-weight:400;font-size:0.52em;display:block;margin-top:0.2em}
+  .hero-desc{font-size:1.05rem;color:var(--muted);max-width:550px;margin-bottom:2.5rem;line-height:1.78}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:8px;font-family:var(--font-body);font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.2s;border:none;text-decoration:none}
+  .btn-primary{background:var(--accent);color:#06100a;font-weight:700}
+  .btn-primary:hover{background:#27ae60;transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap}
+  .stat-num{font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--accent)}
+  .stat-label{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+  .section-label{font-family:var(--font-mono);font-size:0.73rem;color:var(--accent);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:0.75rem}
+  .section-title{font-family:var(--font-head);font-size:2.2rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:2.5rem}
+  .filter-tabs{display:flex;gap:0.75rem;margin-bottom:2rem;flex-wrap:wrap}
+  .tab{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:100px;padding:6px 18px;font-size:0.8rem;font-family:var(--font-mono);cursor:pointer;transition:all 0.2s}
+  .tab:hover,.tab.active{background:var(--accent);color:#06100a;border-color:var(--accent);font-weight:700}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all 0.2s}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .skill-icon{font-size:2rem;margin-bottom:1rem}
+  .skill-name{font-family:var(--font-head);font-size:1rem;font-weight:600;margin-bottom:0.4rem}
+  .skill-desc{font-size:0.83rem;color:var(--muted);line-height:1.55}
+  .skill-level{display:flex;gap:4px;margin-top:1rem}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--border)}
+  .dot.f{background:var(--accent)}
+  .projects-grid{display:grid;gap:1.5rem}
+  .project-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;transition:all 0.25s;position:relative;overflow:hidden}
+  .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:opacity 0.25s}
+  .project-card:hover{transform:translateY(-3px)}
+  .project-card:hover::before{opacity:1}
+  .project-card.retail::before{background:linear-gradient(90deg,#6c63ff,#ff6b6b)}
+  .project-card.retail:hover{border-color:rgba(108,99,255,0.35)}
+  .project-card.conservation::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .project-card.conservation:hover{border-color:rgba(46,204,113,0.35)}
+  .project-card.water::before{background:linear-gradient(90deg,var(--accent2),var(--accent4))}
+  .project-card.water:hover{border-color:rgba(0,180,216,0.35)}
+  .project-card.hidden{display:none}
+  .badge{display:inline-block;padding:4px 12px;border-radius:100px;font-size:0.7rem;font-family:var(--font-mono);font-weight:500;letter-spacing:0.05em;margin-bottom:0.4rem;margin-right:5px}
+  .badge-beginner{background:rgba(46,204,113,0.12);color:var(--accent);border:1px solid rgba(46,204,113,0.3)}
+  .badge-intermediate{background:rgba(244,162,97,0.12);color:var(--accent3);border:1px solid rgba(244,162,97,0.3)}
+  .badge-conservation{background:rgba(46,204,113,0.12);color:var(--accent);border:1px solid rgba(46,204,113,0.3)}
+  .badge-water{background:rgba(0,180,216,0.12);color:var(--accent2);border:1px solid rgba(0,180,216,0.3)}
+  .badge-retail{background:rgba(167,139,250,0.12);color:var(--accent4);border:1px solid rgba(167,139,250,0.3)}
+  .project-title{font-family:var(--font-head);font-size:1.22rem;font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.01em;margin-top:0.3rem}
+  .project-desc{font-size:0.88rem;color:var(--muted);line-height:1.65;margin-bottom:1.2rem}
+  .project-tools{display:flex;gap:0.5rem;flex-wrap:wrap}
+  .tool-tag{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:0.74rem;font-family:var(--font-mono);color:var(--muted)}
+  .project-meta{text-align:right;min-width:90px}
+  .project-num{font-family:var(--font-head);font-size:3rem;font-weight:800;color:var(--border);line-height:1}
+  .expand-btn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:8px 16px;font-family:var(--font-body);font-size:0.82rem;cursor:pointer;transition:all 0.2s;margin-top:1rem;display:inline-flex;align-items:center;gap:6px}
+  .expand-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .project-details{display:none;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);grid-column:1/-1}
+  .project-details.open{display:block}
+  .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .detail-section h4{font-family:var(--font-head);font-size:0.8rem;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem}
+  .detail-section ul{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+  .detail-section li{font-size:0.84rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+  .detail-section li::before{content:'→';color:var(--accent);flex-shrink:0;margin-top:1px}
+  .code-block{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:var(--font-mono);font-size:0.76rem;color:#a8c4b0;line-height:1.65;margin-top:0.75rem;overflow-x:auto;white-space:pre}
+  .kw{color:#89ddff}.fn{color:#82aaff}.str{color:#c3e88d}.cm{color:#4a7a55}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .about-text p{color:var(--muted);margin-bottom:1rem;font-size:0.95rem;line-height:1.78}
+  .about-img{background:var(--surface);border:1px solid var(--border);border-radius:16px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem}
+  .about-initials{font-family:var(--font-head);font-size:4rem;font-weight:800;color:var(--accent)}
+  .about-role{font-size:0.85rem;color:var(--muted);font-family:var(--font-mono)}
+  .focus-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem}
+  .focus-tag{background:rgba(46,204,113,0.08);border:1px solid rgba(46,204,113,0.2);color:var(--accent);border-radius:6px;padding:4px 12px;font-size:0.78rem;font-family:var(--font-mono)}
+  .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center}
+  .contact-card h3{font-family:var(--font-head);font-size:1.8rem;font-weight:700;margin-bottom:1rem}
+  .contact-card p{color:var(--muted);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+  .contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+  footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);font-family:var(--font-mono)}
+  @media(max-width:660px){.skills-grid{grid-template-columns:1fr 1fr}.project-card{grid-template-columns:1fr}.details-grid{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.about-img{display:none}.hero-stats{gap:1.5rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Valery<span>.</span></div>
+  <ul class="nav-links">
+    <li><a onclick="go('about')">About</a></li>
+    <li><a onclick="go('projects')">Projects</a></li>
+    <li><a onclick="go('skills')">Skills</a></li>
+    <li><a onclick="go('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-tag">Available for opportunities</div>
+  <h1>
+    Valery Khasiala<br>
+    <span class="accent">Mayoyo.</span>
+    <span class="sub">Data Analyst · Conservation &amp; Water Resources · Nairobi, Kenya</span>
+  </h1>
+  <p class="hero-desc">I use Excel, SQL, and Power BI to turn raw data into decisions — from retail performance to wildlife conservation, water quality monitoring, and drought risk management.</p>
+  <div class="hero-cta">
+    <button class="btn btn-primary" onclick="go('projects')">View My Projects →</button>
+    <button class="btn btn-outline" onclick="go('contact')">Get in Touch</button>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">5</div><div class="stat-label">Projects</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">Tools</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">Domains</div></div>
+    <div><div class="stat-num">∞</div><div class="stat-label">Curiosity</div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">// capabilities</div>
+  <div class="section-title">Tools &amp; Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Microsoft Excel</div><div class="skill-desc">PivotTables, XLOOKUP, Power Query, data cleaning &amp; dashboards</div><div class="skill-level"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">SQL</div><div class="skill-desc">Querying, joins, aggregations, CTEs, window functions &amp; subqueries</div><div class="skill-level"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div><div class="dot"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">Power BI</div><div class="skill-desc">Interactive dashboards, DAX measures, data modelling &amp; reporting</div><div class="skill-level"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div><div class="dot"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🌿</div><div class="skill-name">Conservation Analytics</div><div class="skill-desc">Wildlife population trends, habitat data, biodiversity &amp; poaching metrics</div><div class="skill-level"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div><div class="dot"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">💧</div><div class="skill-name">Water Resource Analysis</div><div class="skill-desc">Flow rates, quality indices, drought risk scoring, catchment reporting</div><div class="skill-level"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">💡</div><div class="skill-name">Data Storytelling</div><div class="skill-desc">Translating findings into clear recommendations for non-technical audiences</div><div class="skill-level"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">// portfolio</div>
+  <div class="section-title">Projects</div>
+  <div class="filter-tabs">
+    <button class="tab active" onclick="filter('all',this)">All (5)</button>
+    <button class="tab" onclick="filter('retail',this)">Business &amp; Retail</button>
+    <button class="tab" onclick="filter('conservation',this)">Conservation</button>
+    <button class="tab" onclick="filter('water',this)">Water Resources</button>
+  </div>
+  <div class="projects-grid" id="pgrid">
+
+    <!-- 01 -->
+    <div class="project-card retail" data-cat="retail">
+      <div>
+        <div><span class="badge badge-beginner">BEGINNER</span><span class="badge badge-retail">RETAIL</span></div>
+        <div class="project-title">Superstore Sales Performance Dashboard</div>
+        <div class="project-desc">Analysed 2 years of US retail sales data to uncover top-performing products, regional profitability gaps, and seasonal trends using Excel and Power BI.</div>
+        <div class="project-tools"><span class="tool-tag">Excel</span><span class="tool-tag">Power BI</span><span class="tool-tag">Power Query</span><span class="tool-tag">DAX</span></div>
+        <button class="expand-btn" onclick="toggle('d1',this)">▶ View Details</button>
+      </div>
+      <div class="project-meta"><div class="project-num">01</div></div>
+      <div class="project-details" id="d1">
+        <div class="details-grid">
+          <div class="detail-section"><h4>What I Did</h4><ul><li>Downloaded Superstore dataset from Kaggle (9,994 rows, 21 columns)</li><li>Cleaned in Excel — fixed date formats, removed duplicates, added Profit Margin % column</li><li>Built PivotTables: sales by category, region, and month</li><li>Created interactive Power BI dashboard with KPI cards, bar charts, and slicers</li><li>Wrote 1-page findings summary with 3 business recommendations</li></ul></div>
+          <div class="detail-section"><h4>Key Findings</h4><ul><li>Technology drove 36% of revenue from only 20% of orders</li><li>Q4 sales 40% higher than Q1 — seasonal Christmas effect</li><li>West region: highest sales but worst profit margin due to shipping costs</li><li>Tables sub-category was consistently loss-making</li></ul></div>
+          <div class="detail-section"><h4>Sample Formula</h4><div class="code-block"><span class="cm">/* Profit Margin % */</span>
+=<span class="fn">IF</span>([@Sales]=0,0,
+  <span class="fn">ROUND</span>([@Profit]/[@Sales]*100,2))
+
+<span class="cm">/* XLOOKUP — Region Manager */</span>
+=<span class="fn">XLOOKUP</span>([@Region],
+  RegionTable[Region],
+  RegionTable[Manager],<span class="str">"Unknown"</span>)</div></div>
+          <div class="detail-section"><h4>What I Learned</h4><ul><li>Power Query to automate data cleaning at import</li><li>Calculated columns vs measures in Power BI</li><li>How to turn a data finding into a business recommendation</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="project-card retail" data-cat="retail">
+      <div>
+        <div><span class="badge badge-intermediate">INTERMEDIATE</span><span class="badge badge-retail">RETAIL</span></div>
+        <div class="project-title">Customer Churn Analysis — Telecom</div>
+        <div class="project-desc">Identified the strongest predictors of customer churn using SQL segmentation and a Power BI risk dashboard presented to simulated stakeholders.</div>
+        <div class="project-tools"><span class="tool-tag">SQL</span><span class="tool-tag">Power BI</span><span class="tool-tag">Excel</span><span class="tool-tag">CTE</span><span class="tool-tag">DAX</span></div>
+        <button class="expand-btn" onclick="toggle('d2',this)">▶ View Details</button>
+      </div>
+      <div class="project-meta"><div class="project-num">02</div></div>
+      <div class="project-details" id="d2">
+        <div class="details-grid">
+          <div class="detail-section"><h4>What I Did</h4><ul><li>IBM Telco Churn dataset — 7,043 customers, 21 variables</li><li>Explored churn rates by contract type, tenure, and payment method in SQL</li><li>Built a CTE to classify every customer as High / Medium / Low risk</li><li>Power BI dashboard showing churn drivers and at-risk segment sizes</li><li>Presented 3 actionable retention strategies with revenue impact estimates</li></ul></div>
+          <div class="detail-section"><h4>Key Findings</h4><ul><li>Month-to-month contracts: 42% churn vs 3% for 2-year contracts</li><li>Customers without tech support churned 2.4× more often</li><li>50% of all churners left within the first 12 months</li><li>Electronic check payment linked to highest churn rate</li></ul></div>
+          <div class="detail-section"><h4>SQL (CTE)</h4><div class="code-block"><span class="kw">WITH</span> segments <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> customerID, tenure, Contract,
+    <span class="fn">CASE</span>
+      <span class="kw">WHEN</span> tenure&lt;12 <span class="kw">AND</span>
+        Contract=<span class="str">'Month-to-month'</span>
+      <span class="kw">THEN</span> <span class="str">'High Risk'</span>
+      <span class="kw">WHEN</span> tenure&lt;24 <span class="kw">THEN</span> <span class="str">'Medium Risk'</span>
+      <span class="kw">ELSE</span> <span class="str">'Low Risk'</span>
+    <span class="fn">END</span> <span class="kw">AS</span> risk_tier
+  <span class="kw">FROM</span> customers
+)
+<span class="kw">SELECT</span> risk_tier,
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total,
+  <span class="fn">SUM</span>(Churn) <span class="kw">AS</span> churned
+<span class="kw">FROM</span> segments <span class="kw">GROUP BY</span> risk_tier;</div></div>
+          <div class="detail-section"><h4>What I Learned</h4><ul><li>CTEs for reusable segmentation logic</li><li>Framing an analysis as a business problem, not just numbers</li><li>DAX CALCULATE() with filter context</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="project-card conservation" data-cat="conservation">
+      <div>
+        <div><span class="badge badge-conservation">CONSERVATION</span><span class="badge badge-intermediate">INTERMEDIATE</span></div>
+        <div class="project-title">Wildlife Population &amp; Poaching Trend Analysis — East Africa</div>
+        <div class="project-desc">Analysed 10 years of wildlife census and poaching incident data across 5 Kenyan national parks to identify at-risk species, high-incident zones, and the effect of ranger deployment on outcomes.</div>
+        <div class="project-tools"><span class="tool-tag">Excel</span><span class="tool-tag">SQL</span><span class="tool-tag">Power BI</span><span class="tool-tag">LAG()</span><span class="tool-tag">Power Query</span></div>
+        <button class="expand-btn" onclick="toggle('d3',this)">▶ View Details</button>
+      </div>
+      <div class="project-meta"><div class="project-num">03</div></div>
+      <div class="project-details" id="d3">
+        <div class="details-grid">
+          <div class="detail-section"><h4>What I Did</h4><ul><li>Built a structured dataset from KWS and IUCN reference figures</li><li>Merged census and incident tables in Power Query by park and year</li><li>Used SQL LAG() window function to calculate year-over-year population change</li><li>Identified correlation between ranger density and poaching outcomes</li><li>Power BI dashboard: species trend lines, incident map, risk matrix</li><li>Delivered 1-page KWS-style stakeholder briefing</li></ul></div>
+          <div class="detail-section"><h4>Key Findings</h4><ul><li>Tsavo elephant population declined 18% over 10 years — highest of any park</li><li>Parks with &lt;10 rangers/100km² had 3× higher poaching rates</li><li>Dry season (Jul–Sep) consistently had the most incidents — every year</li><li>71% of all incidents occurred at night — night patrol gap confirmed</li></ul></div>
+          <div class="detail-section"><h4>SQL (Window Function)</h4><div class="code-block"><span class="kw">WITH</span> pop_lag <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> park_name, species,
+    census_year, population,
+    <span class="fn">LAG</span>(population) <span class="fn">OVER</span> (
+      <span class="kw">PARTITION BY</span> park_name, species
+      <span class="kw">ORDER BY</span> census_year
+    ) <span class="kw">AS</span> prev_pop
+  <span class="kw">FROM</span> wildlife_census
+)
+<span class="kw">SELECT</span> park_name, species,
+  census_year, population,
+  <span class="fn">ROUND</span>(
+    (population-prev_pop)*100.0
+    /prev_pop, 1
+  ) <span class="kw">AS</span> yoy_pct
+<span class="kw">FROM</span> pop_lag
+<span class="kw">WHERE</span> prev_pop <span class="kw">IS NOT NULL</span>
+<span class="kw">ORDER BY</span> yoy_pct <span class="kw">ASC</span>;</div></div>
+          <div class="detail-section"><h4>What I Learned</h4><ul><li>LAG() window function for period-over-period analysis</li><li>Merging datasets with different structures in Power Query</li><li>Map visuals in Power BI using lat/long coordinates</li><li>Presenting conservation findings to a non-technical audience</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="project-card water" data-cat="water">
+      <div>
+        <div><span class="badge badge-water">WATER RESOURCES</span><span class="badge badge-intermediate">INTERMEDIATE</span></div>
+        <div class="project-title">River Flow &amp; Water Quality Monitoring — Athi River Basin</div>
+        <div class="project-desc">Built a monitoring dashboard for 5 stations along the Athi River tracking pH, turbidity, dissolved oxygen, and flow rates — flagging WHO threshold breaches and computing a composite Water Stress Index for WRMA reporting.</div>
+        <div class="project-tools"><span class="tool-tag">Excel</span><span class="tool-tag">SQL</span><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Composite Index</span></div>
+        <button class="expand-btn" onclick="toggle('d4',this)">▶ View Details</button>
+      </div>
+      <div class="project-meta"><div class="project-num">04</div></div>
+      <div class="project-details" id="d4">
+        <div class="details-grid">
+          <div class="detail-section"><h4>What I Did</h4><ul><li>Built 5-year monthly dataset for 5 Athi River stations (300 rows)</li><li>Imputed missing sensor readings using station-month averages; flagged imputed rows</li><li>SQL queries to flag WHO threshold breaches (turbidity, pH, dissolved oxygen)</li><li>Calculated a weighted Water Stress Index (0–100) per station per month</li><li>Power BI dashboard with river map, trend lines, and automated alerts</li><li>Produced a WRMA-format 2-page executive summary</li></ul></div>
+          <div class="detail-section"><h4>Key Findings</h4><ul><li>Station 3 (Nairobi Industrial) breached WHO turbidity limits in 8 of 12 months</li><li>Dissolved oxygen fell below safe levels every January–March (dry season)</li><li>Downstream flow declined 34% over 5 years — upstream abstraction likely cause</li><li>pH spikes in Apr and Nov correlate with heavy rainfall and agricultural runoff</li></ul></div>
+          <div class="detail-section"><h4>SQL (Stress Index)</h4><div class="code-block"><span class="kw">SELECT</span>
+  station_name, reading_year,
+  reading_month, turbidity_ntu,
+  <span class="fn">CASE</span>
+    <span class="kw">WHEN</span> turbidity_ntu&gt;4
+      <span class="kw">OR</span> ph_level&lt;6.5
+      <span class="kw">OR</span> ph_level&gt;8.5
+      <span class="kw">OR</span> dissolved_oxygen_mgl&lt;5
+    <span class="kw">THEN</span> <span class="str">'BREACH'</span>
+    <span class="kw">ELSE</span> <span class="str">'OK'</span>
+  <span class="fn">END</span> <span class="kw">AS</span> who_status,
+  <span class="fn">ROUND</span>(
+    (turbidity_ntu/4.0*40)
+    +(<span class="fn">ABS</span>(ph_level-7.0)/1.5*30)
+    +(<span class="fn">MAX</span>(0,5-dissolved_oxygen_mgl)
+      /5.0*30),1
+  ) <span class="kw">AS</span> stress_index
+<span class="kw">FROM</span> water_quality
+<span class="kw">ORDER BY</span> stress_index <span class="kw">DESC</span>;</div></div>
+          <div class="detail-section"><h4>What I Learned</h4><ul><li>Handling missing time-series data responsibly with imputation flags</li><li>Building composite index scores from multiple variables in SQL</li><li>Dynamic threshold alert measures in DAX</li><li>Structuring outputs for a government/NGO audience</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 — NEW -->
+    <div class="project-card water" data-cat="water">
+      <div>
+        <div><span class="badge badge-water">WATER RESOURCES</span><span class="badge badge-intermediate">INTERMEDIATE</span></div>
+        <div class="project-title">Drought Risk &amp; Groundwater Depletion Analysis — Arid &amp; Semi-Arid Kenya</div>
+        <div class="project-desc">Assessed drought vulnerability across 8 ASAL counties in Kenya by analysing 15 years of rainfall anomaly, groundwater borehole levels, and livestock water point data — producing a county-level Drought Risk Score to guide emergency water trucking prioritisation.</div>
+        <div class="project-tools"><span class="tool-tag">Excel</span><span class="tool-tag">SQL</span><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Drought Index</span></div>
+        <button class="expand-btn" onclick="toggle('d5',this)">▶ View Details</button>
+      </div>
+      <div class="project-meta"><div class="project-num">05</div></div>
+      <div class="project-details" id="d5">
+        <div class="details-grid">
+          <div class="detail-section"><h4>What I Did</h4><ul><li>Built a dataset of 15 years of monthly rainfall, borehole water levels, and water point status across 8 ASAL counties: Turkana, Marsabit, Mandera, Wajir, Garissa, Isiolo, Samburu, Kajiado</li><li>Cleaned and standardised county-level data in Excel using Power Query</li><li>Used SQL to calculate the Standardised Precipitation Index (SPI) per county per year and flag consecutive drought months</li><li>Joined borehole depletion rates with rainfall anomaly data to identify groundwater stress hotspots</li><li>Built a Power BI dashboard with county drought risk map, SPI trend lines, and water point functionality tracker</li><li>Produced a NDMA-style emergency briefing with ranked county prioritisation for water trucking intervention</li></ul></div>
+          <div class="detail-section"><h4>Key Findings</h4><ul><li>Turkana and Marsabit recorded the longest consecutive drought sequences — 14 and 11 months respectively</li><li>Borehole levels in Wajir and Mandera declined an average of 2.3m per year over 15 years</li><li>Water point functionality dropped below 50% in 3 counties during peak drought months</li><li>Rainfall anomaly and borehole depletion showed 0.78 correlation — strong predictive relationship</li><li>Kajiado showed recovering rainfall trend post-2019 but groundwater lag means borehole levels still declining</li></ul></div>
+          <div class="detail-section"><h4>SQL (Drought Sequence)</h4><div class="code-block"><span class="cm">-- Flag consecutive drought months per county</span>
+<span class="kw">WITH</span> spi_flags <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> county, reading_year,
+    reading_month, spi_value,
+    <span class="fn">CASE</span> <span class="kw">WHEN</span> spi_value &lt; -1.0
+      <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0
+    <span class="fn">END</span> <span class="kw">AS</span> is_drought
+  <span class="kw">FROM</span> rainfall_data
+),
+drought_runs <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> county,
+    reading_year, reading_month,
+    is_drought,
+    <span class="fn">SUM</span>(is_drought) <span class="fn">OVER</span> (
+      <span class="kw">PARTITION BY</span> county
+      <span class="kw">ORDER BY</span> reading_year,
+        reading_month
+      <span class="fn">ROWS BETWEEN</span> 11 <span class="fn">PRECEDING</span>
+        <span class="kw">AND</span> <span class="fn">CURRENT ROW</span>
+    ) <span class="kw">AS</span> drought_months_in_12
+  <span class="kw">FROM</span> spi_flags
+)
+<span class="kw">SELECT</span> county, reading_year,
+  reading_month,
+  drought_months_in_12
+<span class="kw">FROM</span> drought_runs
+<span class="kw">WHERE</span> drought_months_in_12 &gt;= 6
+<span class="kw">ORDER BY</span>
+  drought_months_in_12 <span class="kw">DESC</span>;</div></div>
+          <div class="detail-section"><h4>What I Learned</h4><ul><li>Calculating the Standardised Precipitation Index (SPI) — the international standard drought measure</li><li>Using rolling window SUM() in SQL to count drought months within a moving 12-month window</li><li>Joining datasets with different temporal granularities (annual borehole vs monthly rainfall)</li><li>How NDMA and WRMA use data to make emergency resource allocation decisions</li><li>Building a ranked priority scoring model in Power BI using DAX weighted measures</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">// background</div>
+  <div class="section-title">About Me</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm Valery Khasiala Mayoyo, a data analyst based in Nairobi, Kenya. I'm passionate about using data to solve real problems — whether that's helping a business understand its customers, or helping a conservation agency understand where wildlife is under threat.</p>
+      <p>I work with Excel, SQL, and Power BI to clean, explore, and visualise data in ways that make sense to decision-makers — from retail managers to NGO field teams, government agencies, and emergency response coordinators.</p>
+      <p>I'm particularly focused on applying data analytics to environmental and humanitarian challenges in East Africa, where good analysis can directly support conservation outcomes and water security for vulnerable communities.</p>
+      <div class="focus-tags">
+        <span class="focus-tag">Conservation Analytics</span>
+        <span class="focus-tag">Water Resources</span>
+        <span class="focus-tag">Drought &amp; ASAL</span>
+        <span class="focus-tag">Business Intelligence</span>
+        <span class="focus-tag">East Africa</span>
+      </div>
+    </div>
+    <div class="about-img">
+      <div class="about-initials">VKM</div>
+      <div class="about-role">// data.analyst</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card">
+    <h3>Let's Work Together</h3>
+    <p>Open to data analyst roles, internships, and freelance projects — especially in conservation, water management, and environmental sectors in Nairobi and remotely.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:valmayoyo@gmail.com">📧 valmayoyo@gmail.com</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/valery-mayoyo-52b2a0192/" target="_blank">💼 LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/valery-mayoyo" target="_blank">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>Built with intention · Valery Khasiala Mayoyo · Data Analyst · Nairobi, Kenya · 2025 · <a href="mailto:valmayoyo@gmail.com" style="color:var(--muted);text-decoration:none">valmayoyo@gmail.com</a> · <a href="https://www.linkedin.com/in/valery-mayoyo-52b2a0192/" target="_blank" style="color:var(--muted);text-decoration:none">LinkedIn</a> · <a href="https://github.com/valery-mayoyo" target="_blank" style="color:var(--muted);text-decoration:none">GitHub</a></footer>
+
+<script>
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function toggle(id,btn){
+  const el=document.getElementById(id);
+  const open=el.classList.toggle('open');
+  btn.textContent=open?'▼ Hide Details':'▶ View Details';
+}
+function filter(cat,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card=>{
+    card.classList.toggle('hidden', cat!=='all' && card.dataset.cat!==cat);
+  });
+}
+</script>
+</body>
+</html>
